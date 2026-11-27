@@ -1,0 +1,50 @@
+{
+	"name": "bolna-call-agent-template",
+	"description": "Place phone calls through Bolna from a Durable Object Agent and store each call's transcript, summary, and recording from Bolna webhooks.",
+	"cloudflare": {
+		"label": "Bolna Phone Call Agent",
+		"products": [
+			"Workers",
+			"Durable Objects"
+		],
+		"categories": [
+			"ai"
+		],
+		"docs_url": "https://developers.cloudflare.com/agents/",
+		"healthCheckPath": "/health",
+		"bindings": {
+			"BOLNA_API_KEY": {
+				"description": "Your Bolna API key from [Developers → API Keys](https://platform.bolna.ai/developers)."
+			},
+			"BOLNA_AGENT_ID": {
+				"description": "The ID of the Bolna voice agent that should place calls. Create one at [platform.bolna.ai](https://platform.bolna.ai)."
+			},
+			"APP_TOKEN": {
+				"description": "Generate a strong random token, for example with `openssl rand -hex 32`. It protects `/calls` and the Bolna webhook URL."
+			}
+		}
+	},
+	"dependencies": {
+		"agents": "0.22.0"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-plugin": "1.1.3",
+		"@cloudflare/workers-types": "^5.20260831.1",
+		"@types/node": "24.10.1",
+		"@vitest/runner": "4.1.10",
+		"@vitest/snapshot": "4.1.10",
+		"typescript": "5.9.3",
+		"vitest": "4.1.10",
+		"wrangler": "4.136.1"
+	},
+	"private": true,
+	"scripts": {
+		"cf-typegen": "wrangler types worker-configuration.d.ts --include-runtime false",
+		"check": "tsc --noEmit && wrangler deploy --dry-run",
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"e2e:dev": "wrangler dev --config wrangler.e2e.jsonc",
+		"test": "vitest run --config vitest.config.ts"
+	},
+	"type": "module"
+}

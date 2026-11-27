@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "bolna-call-agent-template",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-10-08",
+	"compatibility_flags": ["nodejs_compat"],
+	"upload_source_maps": true,
+	"vars": {
+		"BOLNA_API_BASE": "https://api.bolna.ai"
+	},
+	"secrets": {
+		"required": ["BOLNA_API_KEY", "BOLNA_AGENT_ID", "APP_TOKEN"]
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "BolnaCallAgent",
+				"name": "BolnaCallAgent"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"new_sqlite_classes": ["BolnaCallAgent"],
+			"tag": "v1"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}

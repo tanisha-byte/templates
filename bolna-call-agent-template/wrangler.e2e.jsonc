@@ -1,0 +1,27 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "bolna-call-agent-template",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-10-08",
+	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		"BOLNA_API_BASE": "https://api.bolna.invalid",
+		"BOLNA_API_KEY": "e2e-bolna-key",
+		"BOLNA_AGENT_ID": "e2e-agent-id",
+		"APP_TOKEN": "e2e-app-token"
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "BolnaCallAgent",
+				"name": "BolnaCallAgent"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"new_sqlite_classes": ["BolnaCallAgent"],
+			"tag": "v1"
+		}
+	]
+}
